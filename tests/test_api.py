@@ -246,3 +246,10 @@ def test_chat_stream_emits_tool_events(client, eval_user):
         assert resp.status_code == 200
         body = "".join(resp.iter_text())
     assert "tool_call" in body and "done" in body
+
+
+def test_demo_login_works_on_fresh_db(client):
+    """README-documented demo credentials must work without a prior signup."""
+    r = client.post("/api/auth/login", json={"email": "demo@twiggy.local", "password": "demo1234"})
+    assert r.status_code == 200, r.text
+    assert r.json()["user"]["email"] == "demo@twiggy.local"
