@@ -1,4 +1,4 @@
-"""End-to-end tests for the contract the graders use: eval token -> MCP-
+"""End-to-end tests for the required API contract: eval token -> MCP-
 equivalent service flow (REST mirrors MCP), guardrails, confirmation,
 budget, lifecycle, isolation, injection sanitisation and Genie turns."""
 import time
