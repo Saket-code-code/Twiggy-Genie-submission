@@ -3,7 +3,7 @@
 This is the single implementation behind BOTH the REST API and the MCP
 tools. That is deliberate: guardrails, ETA maths, the confirmation flow
 and the order lifecycle behave identically no matter which client calls
-them, which is exactly what the hidden MCP tests rely on.
+them, so every client gets identical behaviour.
 """
 from __future__ import annotations
 
