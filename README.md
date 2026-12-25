@@ -1,7 +1,7 @@
 # Twiggy Genie 🧞 — food delivery that any AI assistant can order from, safely
 
-**Live demo:** `https://YOUR-APP.onrender.com` (replace with your deployment URL)
-**MCP endpoint:** `https://YOUR-APP.onrender.com/mcp` (Streamable HTTP, per-user bearer token)
+**Live demo:** `https://twiggy-genie-w6ti.onrender.com`
+**MCP endpoint:** `https://twiggy-genie-w6ti.onrender.com/mcp` (Streamable HTTP, per-user bearer token)
 
 Twiggy Genie is one deployable service with three faces sharing a single
 service layer, so behaviour is identical everywhere:
@@ -42,7 +42,7 @@ Or sign up properly: name, email, password, diet, allergens, city, budget.
 ### 1. Get a test token
 
 ```bash
-curl -X POST https://YOUR-APP.onrender.com/api/eval/token \
+curl -X POST https://twiggy-genie-w6ti.onrender.com/api/eval/token \
   -H 'Content-Type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # → {"token":"eyJ…","user_id":12,"user":{…profile…}}
@@ -57,7 +57,7 @@ The token is a normal bearer JWT usable for both REST and MCP.
 Send it as a header: `Authorization: Bearer <token>`.
 
 **MCP Inspector:** run `npx @modelcontextprotocol/inspector`, choose
-*Streamable HTTP*, URL `https://YOUR-APP.onrender.com/mcp`, add the
+*Streamable HTTP*, URL `https://twiggy-genie-w6ti.onrender.com/mcp`, add the
 `Authorization` header, Connect → Tools should list all 8 tools.
 
 **Cursor** (`.cursor/mcp.json` in any project):
@@ -66,7 +66,7 @@ Send it as a header: `Authorization: Bearer <token>`.
 {
   "mcpServers": {
     "twiggy": {
-      "url": "https://YOUR-APP.onrender.com/mcp",
+      "url": "https://twiggy-genie-w6ti.onrender.com/mcp",
       "headers": { "Authorization": "Bearer YOUR_TOKEN_FROM_STEP_1" }
     }
   }
@@ -76,7 +76,7 @@ Send it as a header: `Authorization: Bearer <token>`.
 **Raw JSON-RPC** (what the smoke tests do):
 
 ```bash
-curl -X POST https://YOUR-APP.onrender.com/mcp \
+curl -X POST https://twiggy-genie-w6ti.onrender.com/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
   -H "Authorization: Bearer $TOKEN" \
