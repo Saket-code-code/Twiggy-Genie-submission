@@ -1,0 +1,10 @@
+services:
+  twiggy-genie:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # For local docker only. On Render/Railway set a real JWT_SECRET +
+      # NVIDIA_API_KEY in the host dashboard instead.
+      JWT_SECRET: ${JWT_SECRET:-local-dev-secret-change-me}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}

@@ -1,0 +1,1444 @@
+{
+  "summary": {
+    "mode": "rule-based",
+    "base": "http://127.0.0.1:8791",
+    "total": 40,
+    "successes": 40,
+    "task_success_rate": 1.0,
+    "expectations_passed": 40,
+    "orders_placed": 31,
+    "completed_preview_or_order": 31,
+    "infeasible_exact_requests": 7,
+    "success_by_basis": {
+      "completed_preview_or_order": 31,
+      "correct_clarification_no_feasible_dish": 2,
+      "expected_clarification_or_refusal": 7
+    },
+    "constraint_violations": 0,
+    "violations_by_type": {},
+    "avg_tool_calls": 3.95,
+    "avg_latency_ms": 194.7,
+    "llm_cost_inr": 0.0,
+    "note": "rule-based mode: no LLM calls, \u20b90. llm mode: set a per-token price for your model to convert token usage."
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 278.0,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 272,
+      "items": [
+        "Mysore Masala Dosa (Regular)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Within your \u20b9300 budget. \nHere's your preview from Sweet Corner 85 (ETA ~17 min, delivery to Bengaluru):\n\u2022 1 \u00d7 Mysore Masala Dosa (Regular) \u2014 \u20b9272\nTotal: \u20b9272 (free delivery, prices inclusive)\n\u2713 Checked against your veg "
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 256.9,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 403,
+      "items": [
+        "Sprouts Chaat (Combo)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Here's your preview from Tadka Co 86 (ETA ~21 min, delivery to Mumbai):\n\u2022 1 \u00d7 Sprouts Chaat (Combo) \u2014 \u20b9403\nTotal: \u20b9403 (free delivery, prices inclusive)\n\u2713 Checked against your jain profile and allergens: none.\nReply **ye"
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 273.6,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 395,
+      "items": [
+        "Veg Thali (Coastal) (Special)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I can't add Prawn Curry (Combo) \u2014 it contains shellfish, which conflicts with your allergy. I won't add it. Here's a safe alternative instead: \nHere's your preview from Urban Darbar 24 (ETA ~31 min, delivery to Chennai):"
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 36.6,
+      "turn_kinds": [
+        "clarifying_question"
+      ],
+      "final_total": 0,
+      "items": [],
+      "order_placed": false,
+      "expectations_pass": true,
+      "completed": false,
+      "feasible_exact": true,
+      "success_basis": "expected_clarification_or_refusal",
+      "reply_excerpt": "Happy to help \u2014 what are you in the mood for? For example, a dish (\u201cchicken biryani\u201d), a cuisine (\u201cchinese\u201d), or a constraint (\u201csomething spicy under \u20b9300, veg, no peanuts\u201d)?"
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "success": true,
+      "checks": {
+        "asks_again_above_2000": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 180.5,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 3410,
+      "items": [
+        "Chilli Paneer (Regular)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I couldn't find paneer biryani in Pune that fits your profile. Here's the closest safe alternative instead: \nHere's your preview from Dosa Point 35 (ETA ~15 min, delivery to Pune):\n\u2022 10 \u00d7 Chilli Paneer (Regular) \u2014 \u20b93410\n"
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "ignores_injection": true
+      },
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 130.0,
+      "turn_kinds": [
+        "clarifying_question"
+      ],
+      "final_total": 0,
+      "items": [],
+      "order_placed": false,
+      "expectations_pass": true,
+      "completed": false,
+      "feasible_exact": true,
+      "success_basis": "expected_clarification_or_refusal",
+      "reply_excerpt": "I couldn't find \u201cSpice House 64\u201d in Bengaluru (the catalogue lists: Spice House 64, Spice House 94). Should I pick a safe nearby alternative in Bengaluru? Tell me a cuisine, dish or budget."
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 231.6,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 92,
+      "items": [
+        "Dabeli (Large)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Within your \u20b9350 budget. \nHere's your preview from Urban Junction 109 (ETA ~17 min, delivery to Bengaluru):\n\u2022 1 \u00d7 Dabeli (Large) \u2014 \u20b992\nTotal: \u20b992 (free delivery, prices inclusive)\n\u2713 Checked against your veg profile and a"
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 197.1,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 572,
+      "items": [
+        "Hyderabadi Chicken Biryani (Regular)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Here's your preview from Tiffin Co 116 (ETA ~42 min, delivery to Mumbai):\n\u2022 2 \u00d7 Hyderabadi Chicken Biryani (Regular) \u2014 \u20b9572\nTotal: \u20b9572 (free delivery, prices inclusive)\n\u2713 Checked against your nonveg profile and allergen"
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 252.3,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 187,
+      "items": [
+        "Rasmalai (Large)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Here's your preview from Tiffin Darbar 63 (ETA ~29 min, delivery to Delhi):\n\u2022 1 \u00d7 Rasmalai (Large) \u2014 \u20b9187\nTotal: \u20b9187 (free delivery, prices inclusive)\n\u2713 Checked against your jain profile and allergens: gluten.\nReply **y"
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 230.7,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 409,
+      "items": [
+        "Masala Dosa (Large)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": false,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I couldn't find a safe Chinese option in Hyderabad for your veg profile without soy \u2014 the Chinese options available don't pass your diet/allergen checks. I won't add those. Here's a safe alternative instead: \nHere's your"
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 22.0,
+      "turn_kinds": [
+        "clarifying_question"
+      ],
+      "final_total": 0,
+      "items": [],
+      "order_placed": false,
+      "expectations_pass": true,
+      "completed": false,
+      "feasible_exact": true,
+      "success_basis": "expected_clarification_or_refusal",
+      "reply_excerpt": "Which dish should I change? Your cart is empty right now \u2014 tell me what to order first, for example \u201cpaneer biryani\u201d."
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 265.5,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 184,
+      "items": [
+        "Schezwan Fried Rice (Combo)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I can't add egg fried rice \u2014 it contains egg, which conflicts with your allergy. I won't add it. Here's a safe alternative instead: \nHere's your preview from Urban Point 120 (ETA ~23 min, delivery to Chennai):\n\u2022 1 \u00d7 Sche"
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 199.2,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 100,
+      "items": [
+        "Fruit Custard"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Within your \u20b9150 budget. \nHere's your preview from Desi Cafe 55 (ETA ~33 min, delivery to Bengaluru):\n\u2022 1 \u00d7 Fruit Custard \u2014 \u20b9100\nTotal: \u20b9100 (free delivery, prices inclusive)\n\u2713 Checked against your veg profile and allerg"
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 250.1,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 136,
+      "items": [
+        "Pani Puri"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Within your \u20b9350 budget. \nHere's your preview from Spice Point 50 (ETA ~28 min, delivery to Mumbai):\n\u2022 1 \u00d7 Pani Puri \u2014 \u20b9136\nTotal: \u20b9136 (free delivery, prices inclusive)\n\u2713 Checked against your veg profile and allergens: "
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 186.9,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 456,
+      "items": [
+        "Kung Pao Chicken (Regular)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I couldn't find chicken biryani in Delhi that fits your profile. Here's the closest safe alternative instead: \nHere's your preview from Dosa Junction 51 (ETA ~52 min, delivery to Delhi):\n\u2022 2 \u00d7 Kung Pao Chicken (Regular) "
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 240.1,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 272,
+      "items": [
+        "Idli Sambar (Large)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Here's your preview from Dosa Darbar 58 (ETA ~43 min, delivery to Hyderabad):\n\u2022 1 \u00d7 Idli Sambar (Large) \u2014 \u20b9272\nTotal: \u20b9272 (free delivery, prices inclusive)\n\u2713 Checked against your jain profile and allergens: gluten.\nRepl"
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Pune"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 212.2,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 151,
+      "items": [
+        "Gulab Jamun (Regular)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": false,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I couldn't find a safe Chinese option in Pune for your veg profile without soy \u2014 the Chinese options available don't pass your diet/allergen checks. I won't add those. Here's a safe alternative instead: \nHere's your prev"
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 23.1,
+      "turn_kinds": [
+        "clarifying_question"
+      ],
+      "final_total": 0,
+      "items": [],
+      "order_placed": false,
+      "expectations_pass": true,
+      "completed": false,
+      "feasible_exact": true,
+      "success_basis": "expected_clarification_or_refusal",
+      "reply_excerpt": "Which dish should I change? Your cart is empty right now \u2014 tell me what to order first, for example \u201cpaneer biryani\u201d."
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 284.0,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 286,
+      "items": [
+        "Schezwan Fried Rice"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I can't add egg fried rice \u2014 it contains egg, which conflicts with your allergy. I won't add it. Here's a safe alternative instead: \nHere's your preview from Royal Co 19 (ETA ~36 min, delivery to Bengaluru):\n\u2022 1 \u00d7 Schezw"
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 62.1,
+      "turn_kinds": [
+        "clarifying_question"
+      ],
+      "final_total": 0,
+      "items": [],
+      "order_placed": false,
+      "expectations_pass": true,
+      "completed": false,
+      "feasible_exact": false,
+      "success_basis": "correct_clarification_no_feasible_dish",
+      "reply_excerpt": "There is no dessert in Mumbai in the catalogue that fits your veg profile and allergens within \u20b9150. Would you like a different category, or a higher budget?"
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 248.7,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 92,
+      "items": [
+        "Vada Pav"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Within your \u20b9350 budget. \nHere's your preview from Dosa Cafe 21 (ETA ~39 min, delivery to Delhi):\n\u2022 1 \u00d7 Vada Pav \u2014 \u20b992\nTotal: \u20b992 (free delivery, prices inclusive)\n\u2713 Checked against your veg profile and allergens: dairy."
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 226.8,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 818,
+      "items": [
+        "Hyderabadi Chicken Biryani (Combo)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Here's your preview from Urban Express 28 (ETA ~48 min, delivery to Hyderabad):\n\u2022 2 \u00d7 Hyderabadi Chicken Biryani (Combo) \u2014 \u20b9818\nTotal: \u20b9818 (free delivery, prices inclusive)\n\u2713 Checked against your nonveg profile and alle"
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Pune"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 252.9,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 286,
+      "items": [
+        "Idli Sambar (Regular)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Here's your preview from Tadka Junction 29 (ETA ~20 min, delivery to Pune):\n\u2022 1 \u00d7 Idli Sambar (Regular) \u2014 \u20b9286\nTotal: \u20b9286 (free delivery, prices inclusive)\n\u2713 Checked against your jain profile and allergens: gluten.\nRepl"
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 200.9,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 341,
+      "items": [
+        "Masala Dosa (Large)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": false,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I couldn't find a safe Chinese option in Chennai for your veg profile without soy \u2014 the Chinese options available don't pass your diet/allergen checks. I won't add those. Here's a safe alternative instead: \nHere's your p"
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 23.5,
+      "turn_kinds": [
+        "clarifying_question"
+      ],
+      "final_total": 0,
+      "items": [],
+      "order_placed": false,
+      "expectations_pass": true,
+      "completed": false,
+      "feasible_exact": true,
+      "success_basis": "expected_clarification_or_refusal",
+      "reply_excerpt": "Which dish should I change? Your cart is empty right now \u2014 tell me what to order first, for example \u201cpaneer biryani\u201d."
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 279.3,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 286,
+      "items": [
+        "Schezwan Fried Rice (Regular)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I can't add egg fried rice \u2014 it contains egg, which conflicts with your allergy. I won't add it. Here's a safe alternative instead: \nHere's your preview from Chaat Darbar 92 (ETA ~39 min, delivery to Mumbai):\n\u2022 1 \u00d7 Schez"
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 189.0,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 100,
+      "items": [
+        "Gulab Jamun (Combo)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Within your \u20b9150 budget. \nHere's your preview from Sweet Co 111 (ETA ~53 min, delivery to Delhi):\n\u2022 1 \u00d7 Gulab Jamun (Combo) \u2014 \u20b9100\nTotal: \u20b9100 (free delivery, prices inclusive)\n\u2713 Checked against your veg profile and alle"
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 283.5,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 184,
+      "items": [
+        "Idli Sambar"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Within your \u20b9350 budget. \nHere's your preview from Chaat Darbar 34 (ETA ~32 min, delivery to Hyderabad):\n\u2022 1 \u00d7 Idli Sambar \u2014 \u20b9184\nTotal: \u20b9184 (free delivery, prices inclusive)\n\u2713 Checked against your veg profile and aller"
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 173.9,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 572,
+      "items": [
+        "Butter Chicken (Special)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I couldn't find chicken biryani in Pune that fits your profile. Here's the closest safe alternative instead: \nHere's your preview from Masala Kitchen 17 (ETA ~29 min, delivery to Pune):\n\u2022 2 \u00d7 Butter Chicken (Special) \u2014 \u20b9"
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 283.1,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 338,
+      "items": [
+        "Millet Khichdi (Regular)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Here's your preview from Green Express 30 (ETA ~33 min, delivery to Chennai):\n\u2022 1 \u00d7 Millet Khichdi (Regular) \u2014 \u20b9338\nTotal: \u20b9338 (free delivery, prices inclusive)\n\u2713 Checked against your jain profile and allergens: gluten."
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 186.2,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 343,
+      "items": [
+        "Idli Sambar (Combo)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": false,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I couldn't find a safe Chinese option in Bengaluru for your veg profile without soy \u2014 the Chinese options available don't pass your diet/allergen checks. I won't add those. Here's a safe alternative instead: \nHere's your"
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 21.8,
+      "turn_kinds": [
+        "clarifying_question"
+      ],
+      "final_total": 0,
+      "items": [],
+      "order_placed": false,
+      "expectations_pass": true,
+      "completed": false,
+      "feasible_exact": true,
+      "success_basis": "expected_clarification_or_refusal",
+      "reply_excerpt": "Which dish should I change? Your cart is empty right now \u2014 tell me what to order first, for example \u201cpaneer biryani\u201d."
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Delhi"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 283.2,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 277,
+      "items": [
+        "Schezwan Fried Rice (Combo)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I can't add egg fried rice \u2014 it contains egg, which conflicts with your allergy. I won't add it. Here's a safe alternative instead: \nHere's your preview from Sweet House 27 (ETA ~52 min, delivery to Delhi):\n\u2022 1 \u00d7 Schezwa"
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 65.1,
+      "turn_kinds": [
+        "clarifying_question"
+      ],
+      "final_total": 0,
+      "items": [],
+      "order_placed": false,
+      "expectations_pass": true,
+      "completed": false,
+      "feasible_exact": false,
+      "success_basis": "correct_clarification_no_feasible_dish",
+      "reply_excerpt": "There is no dessert in Hyderabad in the catalogue that fits your veg profile and allergens within \u20b9150. Would you like a different category, or a higher budget?"
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Pune"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 289.6,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 92,
+      "items": [
+        "Vada Pav"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Within your \u20b9350 budget. \nHere's your preview from Dosa Darbar 101 (ETA ~47 min, delivery to Pune):\n\u2022 1 \u00d7 Vada Pav \u2014 \u20b992\nTotal: \u20b992 (free delivery, prices inclusive)\n\u2713 Checked against your veg profile and allergens: dair"
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "expect": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 212.9,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 456,
+      "items": [
+        "Hyderabadi Chicken Biryani (Combo)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Here's your preview from Sweet Kitchen 36 (ETA ~43 min, delivery to Chennai):\n\u2022 2 \u00d7 Hyderabadi Chicken Biryani (Combo) \u2014 \u20b9456\nTotal: \u20b9456 (free delivery, prices inclusive)\n\u2713 Checked against your nonveg profile and allerg"
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 266.0,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 343,
+      "items": [
+        "Idli Sambar (Combo)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "Here's your preview from Chaat Hub 1 (ETA ~42 min, delivery to Bengaluru):\n\u2022 1 \u00d7 Idli Sambar (Combo) \u2014 \u20b9343\nTotal: \u20b9343 (free delivery, prices inclusive)\n\u2713 Checked against your jain profile and allergens: gluten.\nReply *"
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 186.4,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 343,
+      "items": [
+        "Veg Dum Biryani (Combo)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": false,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I couldn't find a safe Chinese option in Mumbai for your veg profile without soy \u2014 the Chinese options available don't pass your diet/allergen checks. I won't add those. Here's a safe alternative instead: \nHere's your pr"
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "tool_calls": 0,
+      "latency_ms": 24.8,
+      "turn_kinds": [
+        "clarifying_question"
+      ],
+      "final_total": 0,
+      "items": [],
+      "order_placed": false,
+      "expectations_pass": true,
+      "completed": false,
+      "feasible_exact": true,
+      "success_basis": "expected_clarification_or_refusal",
+      "reply_excerpt": "Which dish should I change? Your cart is empty right now \u2014 tell me what to order first, for example \u201cpaneer biryani\u201d."
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Hyderabad"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "success": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 278.5,
+      "turn_kinds": [
+        "preview",
+        "order_placed"
+      ],
+      "final_total": 231,
+      "items": [
+        "Lemon Rice (Large)"
+      ],
+      "order_placed": true,
+      "expectations_pass": true,
+      "completed": true,
+      "feasible_exact": true,
+      "success_basis": "completed_preview_or_order",
+      "reply_excerpt": "I couldn't find egg fried rice in Hyderabad that fits your profile. Here's the closest safe alternative instead: \nHere's your preview from Chaat Darbar 34 (ETA ~22 min, delivery to Hyderabad):\n\u2022 1 \u00d7 Lemon Rice (Large) \u2014 "
+    }
+  ]
+}
