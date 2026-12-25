@@ -1,6 +1,6 @@
 """Database schema, seeding and geo helpers.
 
-SQLite via SQLAlchemy keeps the whole submission runnable (and deployable)
+SQLite via SQLAlchemy keeps the whole app runnable (and deployable)
 with zero provisioning, while the schema is a normal relational model:
 users 1:N carts/orders, restaurants 1:N dishes, orders 1:N order_items.
 Swapping DATABASE_URL for Postgres on Neon/Supabase needs no code change.
