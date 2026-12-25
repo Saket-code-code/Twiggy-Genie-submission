@@ -38,7 +38,7 @@
 
 One service, one service layer: **REST, MCP and Genie cannot diverge**
 because they literally call the same functions. A guardrail fixed in
-`services.py` is fixed for every client, including the graders' MCP client.
+`services.py` is fixed for every client, including any external MCP client.
 
 ## Data model
 
@@ -90,7 +90,7 @@ edits ("make it two", "swap … less spicy", "remove X", "my usual")
      ─▶ mutate cart via same services ─▶ fresh preview ─▶ wait for "yes"
 ```
 
-## Why the confirmation id lives in code (walkthrough answer)
+## Why the confirmation id lives in code
 
 A prompt/memory-based "the user confirmed" is forgeable by the model or the
 client — the model could hallucinate a confirmation, or a restaurant
@@ -110,7 +110,7 @@ never even sees confirmation ids that Genie manages internally (session
 state), and MCP clients must round-trip through `preview_order`, which
 returns explicit `next_step` guidance.
 
-## How the agent decides to ask vs act (walkthrough answer)
+## How the agent decides to ask vs act
 
 A specificity score in `app/agent.py` — named dish (+3), named restaurant
 (+3/+2), cuisine (+2), category/dessert, budget, spice, ETA, jain/light,
@@ -142,15 +142,15 @@ Restaurant ETAs use the fastest dish; cart/order ETAs use the slowest item
 
 Lifecycle is a pure function of elapsed time (`PLACED` 0s → `ACCEPTED` 3s →
 `PREPARING` 8s → `OUT_FOR_DELIVERY` 15s → `DELIVERED` 25s): `track_order`
-computes it lazily (deterministic for polling-based tests) **and** a
+computes it lazily (deterministic for polling clients) **and** a
 background thread persists transitions every 2s for SSE push. Cancellation
 is allowed until out-for-delivery.
 
 ## Trade-offs (and what I'd do with more time)
 
 - **Single FastAPI service + SQLite** instead of Next.js + Postgres: one
-  deploy artefact, zero provisioning, seeds in <1s — the deadline-critical
-  property. The schema is relational and `DATABASE_URL` swaps to
+  deploy artefact, zero provisioning, seeds in <1s — the fastest path
+  from repository to a working deployment. The schema is relational and `DATABASE_URL` swaps to
   Neon/Supabase Postgres with no code change; I'd move there for
   multi-instance scale (SQLite file is per-instance).
 - **Stateless MCP** (`stateless_http=True, json_response=True`): every
@@ -173,8 +173,9 @@ is allowed until out-for-delivery.
 - **Known limitations:** city-centroid ETA when no coordinates are given;
   the 2 infeasible dessert intents (no Desserts restaurants exist in
   Mumbai/Hyderabad in the seed catalogue); voice input depends on browser
-  SpeechRecognition; free-tier deploys reseed the DB on restart (test
-  tokens are minted fresh per run, so grading is unaffected).
+  SpeechRecognition; on free-tier deploys the SQLite DB reseeds from
+  `data/` on restart, so accounts/carts do not persist across restarts
+  (fresh eval tokens are minted per run and are unaffected).
 
 ## Security notes
 
