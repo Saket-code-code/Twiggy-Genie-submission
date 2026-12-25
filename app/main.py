@@ -39,9 +39,29 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 # --------------------------------------------------------------------------
 # Lifespan: seed catalogue + start MCP session manager + order simulator
 # --------------------------------------------------------------------------
+def _ensure_demo_user() -> None:
+    """Seed the documented demo account so README login works on a fresh DB."""
+    db = SessionLocal()
+    try:
+        if not db.query(User).filter(User.email == "demo@twiggy.local").first():
+            db.add(User(
+                email="demo@twiggy.local",
+                password_hash=hash_password("demo1234"),
+                name="Demo Foodie",
+                diet="veg",
+                allergens_json=json.dumps(["peanut"]),
+                city="Bengaluru",
+                budget=500,
+            ))
+            db.commit()
+    finally:
+        db.close()
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     seed_if_empty()
+    _ensure_demo_user()
     start_order_simulator()
     async with mcp.session_manager.run():
         yield
